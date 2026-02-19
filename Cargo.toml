@@ -1,0 +1,79 @@
+[package]
+name = "secret-exposer"
+version = "0.1.0"
+edition = "2021"
+description = "Continuous OSINT secret scanner with responsible disclosure"
+license = "MIT"
+readme = "README.md"
+
+[[bin]]
+name = "secret-exposer"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "socks", "rustls-tls", "blocking"] }
+
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+# GitHub API
+octocrab = "0.41"
+
+# Regex
+regex = "1"
+once_cell = "1"
+
+# Terminal UI
+comfy-table = "7"
+console = "0.15"
+dialoguer = "0.11"
+indicatif = "0.17"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite"] }
+
+# Rate limiting
+governor = "0.8"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Templates
+askama = "0.12"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Crypto (for hashing secrets)
+sha2 = "0.10"
+hex = "0.4"
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# File walking (for local scanner)
+walkdir = "2"
+ignore = "0.4"
+
+# Base64 (for GitHub file content decoding)
+base64 = "0.22"
+
+# Async channel (for scanner → notifier pipeline)
+tokio-stream = "0.1"
+
+[dev-dependencies]
+wiremock = "0.6"
+assert_cmd = "2"
+tempfile = "3"

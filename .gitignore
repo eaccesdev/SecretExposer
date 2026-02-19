@@ -1,0 +1,28 @@
+# Build artifacts
+/target/
+
+# Config with PAT tokens & bot credentials
+secret-exposer.toml
+
+# Database
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+
+# Token files
+tokens.txt
+tokens*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
